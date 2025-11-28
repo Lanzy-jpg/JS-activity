@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frisbee Tryout Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff; /* light blue */
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #333;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 5px rgba(74, 144, 226, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #4a90e2; /* soft blue */
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #357ac8;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .success-message {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error-message {
+            display: none;
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+        }
+
+        .success-message.show,
+        .error-message.show {
+            display: block;
+        }
+
+        .feedback-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .feedback-section h3 {
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .feedback-section textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 100px;
+            box-sizing: border-box;
+        }
+
+        .feedback-section textarea:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 5px rgba(74, 144, 226, 0.3);
+        }
+
+        .feedback-button {
+            width: 100%;
+            padding: 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .feedback-button:hover {
+            background: #218838;
+        }
+
+        .feedback-confirmation {
+            display: none;
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+            border: 1px solid #81c784;
+            text-align: center;
+        }
+
+        .feedback-confirmation.show {
+            display: block;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="box">
+            <div id="successMessage" class="success-message"></div>
+            <div id="errorMessage" class="error-message"></div>
+
+            <h2>Frisbee Tryout Registration</h2>
+
+            <form id="registrationForm" onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" min="1" max="120" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="experience">Experience Level</label>
+                    <select id="experience" name="experience" required>
+                        <option value="">-- Select Experience Level --</option>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+                </div>
+
+                <button type="submit">Submit</button>
+            </form>
+
+            <div class="feedback-section">
+                <h3>� Share Your Feedback</h3>
+                <textarea id="feedbackText" placeholder="Tell us about your frisbee tryout experience..."></textarea>
+                <button type="button" class="feedback-button" onclick="submitFeedback()">Submit Feedback</button>
+                <div id="feedbackConfirmation" class="feedback-confirmation"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        function submitForm(event) {
+            event.preventDefault(); // Prevent form submission
+
+            // Get form values
+            const name = document.getElementById("name").value.trim();
+            const age = document.getElementById("age").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const experience = document.getElementById("experience").value;
+
+            // Get message elements
+            const successMsg = document.getElementById("successMessage");
+            const errorMsg = document.getElementById("errorMessage");
+
+            // Clear previous messages
+            successMsg.classList.remove("show");
+            errorMsg.classList.remove("show");
+
+            // Validate inputs
+            if (!name || !age || !email || !experience) {
+                errorMsg.textContent = "Please fill in all required fields.";
+                errorMsg.classList.add("show");
+                return;
+            }
+
+            if (isNaN(age) || age < 1 || age > 120) {
+                errorMsg.textContent = "Please enter a valid age (1-120).";
+                errorMsg.classList.add("show");
+                return;
+            }
+
+            if (!isValidEmail(email)) {
+                errorMsg.textContent = "Please enter a valid email address.";
+                errorMsg.classList.add("show");
+                return;
+            }
+
+            // Increment registration count
+            registrationCount++;
+            localStorage.setItem('registrationCount', registrationCount);
+            document.getElementById('registrationCount').textContent = registrationCount;
+
+            // Show success message
+            successMsg.innerHTML =
+                "<strong>Registration Successful!</strong><br><br>" +
+                "<strong>Name:</strong> " + escapeHtml(name) + "<br>" +
+                "<strong>Age:</strong> " + age + "<br>" +
+                "<strong>Email:</strong> " + escapeHtml(email) + "<br>" +
+                "<strong>Experience:</strong> " + experience;
+            successMsg.classList.add("show");
+
+            // Reset form
+            document.getElementById("registrationForm").reset();
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function escapeHtml(unsafe) {
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function submitFeedback() {
+            const feedbackText = document.getElementById("feedbackText").value.trim();
+            const feedbackConfirmation = document.getElementById("feedbackConfirmation");
+
+            if (!feedbackText) {
+                feedbackConfirmation.textContent = "❌ Please write some feedback before submitting.";
+                feedbackConfirmation.style.background = "#ffebee";
+                feedbackConfirmation.style.color = "#c62828";
+                feedbackConfirmation.style.borderColor = "#ef9a9a";
+                feedbackConfirmation.classList.add("show");
+                return;
+            }
+
+            // Store feedback in localStorage
+            let feedbackList = JSON.parse(localStorage.getItem('feedbackList')) || [];
+            feedbackList.push({
+                timestamp: new Date().toLocaleString(),
+                feedback: feedbackText
+            });
+            localStorage.setItem('feedbackList', JSON.stringify(feedbackList));
+
+            // Show success message
+            feedbackConfirmation.textContent = "✅ Thank you! Your feedback has been submitted.";
+            feedbackConfirmation.style.background = "#e8f5e9";
+            feedbackConfirmation.style.color = "#2e7d32";
+            feedbackConfirmation.style.borderColor = "#81c784";
+            feedbackConfirmation.classList.add("show");
+
+            // Clear textarea
+            document.getElementById("feedbackText").value = "";
+
+            // Hide confirmation after 3 seconds
+            setTimeout(() => {
+                feedbackConfirmation.classList.remove("show");
+            }, 3000);
+        }
+    </script>
+
+</body>
+</html>
